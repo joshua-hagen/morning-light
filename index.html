@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#293361">
+<!-- No web manifest on purpose: without one, the Home Screen icon opens the exact page that was added, personal link included. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Morning Light">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<title>Morning Light</title>
+</head>
+<body>
+<div id="photo" aria-hidden="true"></div>
+<div id="shade" aria-hidden="true"></div>
+
+<main id="setup" class="center" hidden>
+  <h1>Morning Light</h1>
+  <p>A few quiet minutes to start the day.</p>
+  <form id="setupForm">
+    <label for="setupLink">Personal link, or the library’s web app URL</label>
+    <input id="setupLink" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" required>
+    <label for="setupKey">Key (leave empty with a personal link)</label>
+    <input id="setupKey" type="password" autocomplete="off">
+    <p id="setupError" class="problem" role="alert" hidden></p>
+    <button class="gold">Connect</button>
+  </form>
+</main>
+
+<main id="pick" class="center" hidden>
+  <h1>Morning Light</h1>
+  <p>Whose phone is this?</p>
+  <div id="names" class="row"></div>
+</main>
+
+<main id="today" hidden>
+  <header>
+    <button id="openSettings" class="round" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+    <button id="openAdd" class="round" aria-label="Add a spark">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  </header>
+  <p id="banner" role="status" hidden></p>
+  <div id="empty" class="center" hidden>
+    <p id="emptyText" role="status"></p>
+    <button id="retry" class="glass">Try Again</button>
+  </div>
+  <article id="card" hidden>
+    <p id="date"></p>
+    <blockquote id="spark"></blockquote>
+    <p id="source"></p>
+    <hr>
+    <p id="question"></p>
+    <p id="shared" hidden></p>
+    <section id="write">
+      <textarea id="answer" rows="5" placeholder="Write a few words…" aria-labelledby="question"></textarea>
+      <button id="save" class="gold" disabled>Save to Journal</button>
+      <button id="skip" class="plain">Skip this one</button>
+    </section>
+    <section id="confirm" class="panel" hidden>
+      <h2>Did it save to Journal?</h2>
+      <button id="yes" class="gold">Yes, it saved</button>
+      <button id="no" class="glass">Not yet</button>
+    </section>
+    <section id="done" class="panel" hidden>
+      <h2>Saved for today</h2>
+      <button id="another" class="glass">Another prompt</button>
+    </section>
+  </article>
+</main>
+
+<dialog id="add" aria-labelledby="addTitle">
+  <form id="addForm">
+    <div class="bar"><button type="button" class="link" data-close>Cancel</button><h2 id="addTitle">Add a Spark</h2><button class="link strong" id="addSend">Add</button></div>
+    <label for="aSpark">Spark</label>
+    <textarea id="aSpark" rows="4" placeholder="A quote, thought or question" required></textarea>
+    <label for="aSource">Source (optional)</label>
+    <input id="aSource" placeholder="Like Alma 37:6">
+    <label for="aQuestion">Question</label>
+    <textarea id="aQuestion" rows="2"></textarea>
+    <label for="aPhoto">Photo (optional)</label>
+    <input id="aPhoto" type="file" accept="image/*">
+    <label for="aLink">Or paste an image link</label>
+    <input id="aLink" type="text" inputmode="url" autocapitalize="off" autocomplete="off">
+    <p class="note">No photo? One from your shared Morning Light photos is used instead.</p>
+    <p id="addMessage" role="alert" hidden></p>
+  </form>
+</dialog>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <div class="bar"><span></span><h2 id="setTitle">Settings</h2><button class="link strong" data-close>Done</button></div>
+  <label for="sWho">This phone is for</label>
+  <select id="sWho"></select>
+  <label class="check"><input id="sPhoto" type="checkbox"> Send the photo to the Journal shortcut</label>
+  <p class="note">Turn this on only after changing the shortcut to the photo version in the setup steps.</p>
+  <label>Links</label>
+  <div id="links"></div>
+  <p class="note">These links contain your library key. Share them only between your two phones.</p>
+  <p id="copied" role="status"></p>
+  <button id="refresh" class="wide">Refresh now</button>
+  <p id="synced" class="note"></p>
+  <button id="disconnect" class="wide danger">Disconnect this phone</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
