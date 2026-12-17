@@ -1,7 +1,7 @@
 :root { --gold:#edc77a; --ink:#22263a; color-scheme:light; font:17px/1.4 -apple-system,system-ui,sans-serif; }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
-html { background:#504432; } /* matches the foot of the dawn card, where iOS can leave a strip after the keyboard closes */
+html { background:#504432; } /* matches the foot of the dawn card; with a photo, app.js matches the photo's foot */
 body { margin:0; color:#fff; min-height:100dvh; -webkit-text-size-adjust:100%; }
 /* Reaches past the bottom edge: a Home Screen web app leaves a strip there otherwise. */
 #photo,#shade { position:fixed; inset:0 0 -120px; z-index:-2; }

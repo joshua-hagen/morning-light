@@ -108,6 +108,16 @@ function render(next) {
   setPhoto(entry.photo);
 }
 
+async function footColor(url) {
+  const img = new Image(); img.src = url; await img.decode();
+  const c = document.createElement('canvas'); c.width = c.height = 8;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, img.naturalHeight * 0.84, img.naturalWidth, img.naturalHeight * 0.1, 0, 0, 8, 8);
+  const d = g.getImageData(0, 0, 8, 8).data, sum = [0, 0, 0];
+  for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) sum[k] += d[i + k];
+  const v = sum.map(x => Math.round(x / 64 * 0.22));   // the shade is about 78% black there
+  return 'rgb(' + v.join(',') + ')';
+}
 async function photoBlob(id) {
   const cache = 'caches' in window ? await caches.open(PHOTOS) : null;
   const key = new URL('photo/' + id, location.href.split('#')[0]).href;
@@ -136,6 +146,10 @@ async function setPhoto(id) {
   photoURL = url;
   document.body.classList.toggle('has-photo', !!url);   // stronger shading under the text
   $('photo').style.backgroundImage = url ? 'url("' + url + '")' : '';
+  // After the keyboard closes, iOS can leave the page short of the screen's bottom edge until you
+  // scroll, showing the page's background colour there. Match it to the shaded foot of the photo.
+  document.documentElement.style.backgroundColor = '';
+  if (url) footColor(url).then(c => { if (photoURL === url) document.documentElement.style.backgroundColor = c; }).catch(() => {});
 }
 
 // ---- The day's prompt ---------------------------------------------------
