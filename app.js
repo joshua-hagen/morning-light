@@ -4,7 +4,6 @@
    waiting to send. Written answers are never saved here: they go only to the Journal shortcut. */
 
 const SHORTCUT = 'Morning Light Journal';
-const ASK_DEFAULT = 'What does this stir in you this morning?';
 const PLAN_DAYS = 7;
 const PHOTOS = 'ml-photos';
 const $ = id => document.getElementById(id);
@@ -90,8 +89,13 @@ function render(next) {
   if (changed) $('answer').value = '';
   $('date').textContent = pretty(entry.date);
   $('spark').textContent = '“' + entry.spark + '”';
+  // Longer quotes step down in size so they stay low, over the shaded part of the photo.
+  const n = entry.spark.length;
+  $('spark').className = n > 200 ? 'longer' : n > 110 ? 'long' : '';
   $('source').textContent = entry.source;
   $('question').textContent = entry.question;
+  $('question').hidden = !entry.question;   // a spark may have no question
+  $('answer').setAttribute('aria-labelledby', entry.question ? 'question' : 'spark');
   $('shared').hidden = !entry.sharedBy;
   $('shared').textContent = entry.sharedBy === store.get('who') ? 'Shared by you' : '♥ Shared by ' + entry.sharedBy;
   const p = store.get('pending');
@@ -130,6 +134,7 @@ async function setPhoto(id) {
   }
   if (photoURL) URL.revokeObjectURL(photoURL);
   photoURL = url;
+  document.body.classList.toggle('has-photo', !!url);   // stronger shading under the text
   $('photo').style.backgroundImage = url ? 'url("' + url + '")' : '';
 }
 
@@ -182,7 +187,8 @@ async function swap(action) {
 function entryText(e, answer) {
   const lines = ['Morning Light · ' + pretty(e.date), '', '“' + e.spark + '”'];
   if (e.source) lines.push('— ' + e.source);
-  lines.push('', e.question, '', answer);
+  if (e.question) lines.push('', e.question);
+  lines.push('', answer);
   if (e.sharedBy) lines.push('', e.sharedBy === store.get('who') ? 'Shared by me' : 'Shared by ' + e.sharedBy);
   return lines.join('\n');
 }
@@ -233,7 +239,7 @@ async function smallJPEG(file) {
   } finally { URL.revokeObjectURL(url); }
 }
 function addMessage(t) { $('addMessage').textContent = t; $('addMessage').hidden = !t; }
-function openAdd() { $('addForm').reset(); $('aQuestion').value = ASK_DEFAULT; addMessage(''); $('add').showModal(); }
+function openAdd() { $('addForm').reset(); addMessage(''); $('add').showModal(); }
 
 async function addSpark(ev) {
   ev.preventDefault();
