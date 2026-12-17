@@ -78,7 +78,7 @@
 
 <dialog id="add" aria-labelledby="addTitle">
   <form id="addForm">
-    <div class="bar"><button type="button" class="link" data-close>Cancel</button><h2 id="addTitle">Add a Spark</h2><button class="link strong" id="addSend">Add</button></div>
+    <div class="bar"><button type="button" class="link" data-close>Cancel</button><h2 id="addTitle" tabindex="-1" autofocus>Add a Spark</h2><button class="link strong" id="addSend">Add</button></div>
     <label for="aSpark">Spark</label>
     <textarea id="aSpark" rows="4" placeholder="A quote, thought or question" required></textarea>
     <label for="aSource">Source (optional)</label>
@@ -95,7 +95,7 @@
 </dialog>
 
 <dialog id="settings" aria-labelledby="setTitle">
-  <div class="bar"><span></span><h2 id="setTitle">Settings</h2><button class="link strong" data-close>Done</button></div>
+  <div class="bar"><span></span><h2 id="setTitle" tabindex="-1" autofocus>Settings</h2><button class="link strong" data-close>Done</button></div>
   <label for="sWho">This phone is for</label>
   <select id="sWho"></select>
   <label class="check"><input id="sPhoto" type="checkbox"> Send the photo to the Journal shortcut</label>
